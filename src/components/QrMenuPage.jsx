@@ -3,6 +3,7 @@ import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../firebase";
 import "../styles/QrMenuPage.css";
 import Nav from "./Nav/Nav";
+import CinematicHero from "./CinematicHero/CinematicHero";
 import ScrollToTop from "../components/ScrollToTop";
 import MenuSkeleton from "../components/MenuSkeleton/MenuSkeleton";
 
@@ -172,7 +173,7 @@ export default function QrMenuPage() {
 
   return (
     <div className="qr-menu-page">
-      <div className="qr-menu-hero"></div>
+      <CinematicHero />
 
       <Nav categories={categorySlugs} />
 

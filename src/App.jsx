@@ -40,10 +40,16 @@ export default function App() {
         <AnalyticsHandler />
         <SecretRedirect />
         <RoutesWithAuth />
-        <Footer />
+        <ConditionalFooter />
       </Router>
     </AuthProvider>
   );
+}
+
+function ConditionalFooter() {
+  const location = useLocation();
+  if (location.pathname === "/game") return null;
+  return <Footer />;
 }
 
 // ✅ Wrapper for routes based on Auth

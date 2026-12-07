@@ -1,0 +1,532 @@
+/* CinematicHero.css */
+
+.cinematic-hero {
+  position: relative;
+  width: 100%;
+  min-height: 344px;
+  margin: 0 0 0.35rem 0;
+  padding: 22px 16px 18px;
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 16px;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #102a20 0%, #09130f 46%, #050706 100%);
+  color: #f6f7f6;
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  isolation: isolate;
+}
+
+/* ----- Atmospheric Backdrop ----- */
+
+.cinematic-hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cinematic-hero__felt-glow {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 120%;
+  height: 75%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(20, 102, 70, 0.32) 0%,
+    rgba(11, 56, 39, 0.14) 45%,
+    rgba(5, 7, 6, 0) 75%
+  );
+  animation: heroGlowDrift 12s ease-in-out infinite;
+}
+
+.cinematic-hero__spotlight {
+  position: absolute;
+  top: -35%;
+  left: 50%;
+  width: 78%;
+  height: 90%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at 50% 20%,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(190, 235, 215, 0.03) 40%,
+    rgba(0, 0, 0, 0) 72%
+  );
+}
+
+.cinematic-hero__sweep {
+  position: absolute;
+  inset: -20%;
+  background: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) 36%,
+    rgba(180, 235, 210, 0.045) 48%,
+    rgba(255, 255, 255, 0.06) 50%,
+    rgba(180, 235, 210, 0.03) 53%,
+    rgba(255, 255, 255, 0) 64%
+  );
+  transform: translateX(-45%);
+  animation: heroLightSweep 14s ease-in-out infinite;
+}
+
+.cinematic-hero__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 48%,
+    rgba(0, 0, 0, 0.56) 100%
+  );
+}
+
+.cinematic-hero__frame-line {
+  position: absolute;
+  inset: 8px;
+  border-radius: 11px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* ----- Content Layout ----- */
+
+.cinematic-hero__content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  animation: heroFadeIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ----- Brand Header ----- */
+
+.cinematic-hero__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cinematic-hero__brand-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.cinematic-hero__brand-line {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0),
+    rgba(255, 255, 255, 0.45)
+  );
+}
+
+.cinematic-hero__brand-line:last-child {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.45),
+    rgba(255, 255, 255, 0)
+  );
+}
+
+.cinematic-hero__brand-name {
+  font-family: "Special Gothic Expanded One", "Inter", sans-serif;
+  font-size: clamp(1rem, 4.2vw, 1.35rem);
+  letter-spacing: 0.22em;
+  color: #ffffff;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+}
+
+.cinematic-hero__subtitle {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.62rem, 2.2vw, 0.72rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: rgba(214, 232, 223, 0.72);
+  text-transform: uppercase;
+}
+
+/* ----- Billiard Stage ----- */
+
+.cinematic-hero__stage {
+  width: 100%;
+  max-width: 360px;
+  margin: 2px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cinematic-hero__svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* Subtle, mostly-idle billiard motion (9.5s cycle) */
+.billiard-cue {
+  animation: cueStrike 9.5s cubic-bezier(0.37, 0, 0.22, 1) infinite;
+  transform-origin: center;
+}
+
+.billiard-cue-ball {
+  animation: cueBallShift 9.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.billiard-eight-ball {
+  animation: eightBallGlide 9.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.billiard-impact {
+  opacity: 0;
+  animation: impactFlash 9.5s ease-out infinite;
+  transform-origin: 236px 60px;
+}
+
+/* ----- Menu Heading ----- */
+
+.cinematic-hero__heading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.cinematic-hero__title {
+  margin: 0;
+  font-family: "DM Serif Display", Georgia, serif;
+  font-size: clamp(2.15rem, 9.2vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em; /* optical centering for letter-spacing */
+  line-height: 1;
+  color: #ffffff;
+  text-shadow:
+    0 6px 24px rgba(0, 0, 0, 0.6),
+    0 0 28px rgba(34, 148, 102, 0.2);
+}
+
+.cinematic-hero__tagline {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(0.64rem, 2.4vw, 0.76rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(235, 240, 237, 0.78);
+  text-transform: uppercase;
+}
+
+.cinematic-hero__dot {
+  color: rgba(74, 210, 157, 0.75);
+  font-weight: 700;
+}
+
+/* ----- Play Billiards CTA ----- */
+
+.cinematic-hero__play-btn {
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(246, 249, 247, 0.92);
+  text-decoration: none;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+
+.cinematic-hero__play-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.cinematic-hero__play-btn:hover,
+.cinematic-hero__play-btn:focus-visible {
+  background: rgba(20, 102, 70, 0.26);
+  border-color: rgba(74, 210, 157, 0.55);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 14px rgba(34, 148, 102, 0.2);
+  outline: none;
+}
+
+.cinematic-hero__play-btn:hover .cinematic-hero__play-icon {
+  transform: rotate(18deg) scale(1.06);
+}
+
+.cinematic-hero__play-btn:active {
+  transform: translateY(0) scale(0.97);
+  background: rgba(20, 102, 70, 0.36);
+}
+
+.cinematic-hero__play-btn:focus-visible {
+  box-shadow: 0 0 0 2px rgba(74, 210, 157, 0.65);
+}
+
+/* ----- Subtle ELYX Credit ----- */
+
+.cinematic-hero__credit {
+  margin-top: 6px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  width: min(210px, 72%);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.cinematic-hero__credit-link {
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+  padding-bottom: 1px;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
+.cinematic-hero__credit-link:hover,
+.cinematic-hero__credit-link:focus-visible {
+  color: #ffffff;
+  border-bottom-color: rgba(74, 210, 157, 0.85);
+  outline: none;
+}
+
+.cinematic-hero__credit-link:focus-visible {
+  box-shadow: 0 0 0 2px rgba(74, 210, 157, 0.55);
+  border-radius: 3px;
+}
+
+/* ----- Keyframes ----- */
+
+@keyframes heroFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroGlowDrift {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate(-47%, -52%) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes heroLightSweep {
+  0%,
+  100% {
+    transform: translateX(-48%);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateX(48%);
+    opacity: 0.9;
+  }
+}
+
+/* Cue pulls back gently, strikes, then rests */
+@keyframes cueStrike {
+  0%,
+  18% {
+    transform: translateX(0);
+  }
+  28% {
+    transform: translateX(-14px);
+  }
+  33% {
+    transform: translateX(11px);
+  }
+  42% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Cue ball nudges forward on contact, settles smoothly */
+@keyframes cueBallShift {
+  0%,
+  31% {
+    transform: translateX(0);
+  }
+  40% {
+    transform: translateX(14px);
+  }
+  64% {
+    transform: translateX(14px);
+  }
+  84%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* 8-ball glides smoothly after cue ball transfers energy */
+@keyframes eightBallGlide {
+  0%,
+  36% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(18px);
+  }
+  68% {
+    transform: translateX(18px);
+  }
+  88%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Subtle emerald-white sheen at moment of impact */
+@keyframes impactFlash {
+  0%,
+  33% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  37% {
+    opacity: 0.55;
+    transform: scale(1.05);
+  }
+  45%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
+/* ----- Responsive Breakpoints ----- */
+
+/* Compact phones (320px) */
+@media (max-width: 359px) {
+  .cinematic-hero {
+    min-height: 324px;
+    padding: 18px 12px 14px;
+    border-radius: 14px;
+  }
+
+  .cinematic-hero__brand-line {
+    width: 16px;
+  }
+
+  .cinematic-hero__brand-name {
+    letter-spacing: 0.16em;
+  }
+
+  .cinematic-hero__subtitle {
+    letter-spacing: 0.24em;
+  }
+
+  .cinematic-hero__tagline {
+    gap: 5px;
+    letter-spacing: 0.15em;
+  }
+}
+
+/* Tablet and Desktop (768px+) */
+@media (min-width: 768px) {
+  .cinematic-hero {
+    min-height: 388px;
+    padding: 32px 28px 24px;
+    border-radius: 20px;
+    margin-bottom: 0.5rem;
+  }
+
+  .cinematic-hero__content {
+    gap: 14px;
+  }
+
+  .cinematic-hero__stage {
+    max-width: 420px;
+  }
+
+  .cinematic-hero__brand-line {
+    width: 36px;
+  }
+
+  .cinematic-hero__credit {
+    margin-top: 8px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ----- Reduced Motion Accessibility ----- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cinematic-hero__content,
+  .cinematic-hero__felt-glow,
+  .cinematic-hero__sweep,
+  .billiard-cue,
+  .billiard-cue-ball,
+  .billiard-eight-ball,
+  .billiard-impact {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .cinematic-hero__content {
+    opacity: 1;
+    transform: none;
+  }
+
+  .billiard-impact {
+    opacity: 0;
+  }
+}
